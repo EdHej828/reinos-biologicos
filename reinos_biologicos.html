@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Los Seis Reinos Biológicos</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.44.0/tabler-icons.min.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,sans-serif;background:#0a2e1a;min-height:100vh}
+.app{min-height:100vh;background:linear-gradient(135deg,#0a2e1a 0%,#1a4a2e 40%,#0d3b25 100%)}
+.screen{display:none;min-height:100vh;flex-direction:column}
+.screen.active{display:flex}
+.cover{align-items:center;justify-content:center;text-align:center;padding:2rem;position:relative;overflow:hidden;min-height:100vh}
+.cover-bg{position:absolute;inset:0;overflow:hidden}
+.cell{position:absolute;border-radius:50%;opacity:0.07;animation:float 8s ease-in-out infinite}
+.cell:nth-child(1){width:120px;height:120px;background:#52B788;top:10%;left:8%;animation-delay:0s}
+.cell:nth-child(2){width:80px;height:80px;background:#95D5B2;top:25%;right:12%;animation-delay:2s}
+.cell:nth-child(3){width:160px;height:160px;background:#40916C;bottom:15%;left:15%;animation-delay:4s}
+.cell:nth-child(4){width:60px;height:60px;background:#74C69D;bottom:30%;right:8%;animation-delay:1s}
+.cell:nth-child(5){width:100px;height:100px;background:#52B788;top:60%;left:40%;animation-delay:3s}
+@keyframes float{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-20px) scale(1.05)}}
+.cover-content{position:relative;z-index:2}
+.crown-icon{font-size:64px;margin-bottom:1rem;display:block}
+.cover-title{font-size:2.5rem;font-weight:700;color:#D8F3DC;line-height:1.2;margin-bottom:0.5rem;text-shadow:0 2px 20px rgba(0,0,0,0.5)}
+.cover-subtitle{font-size:1.1rem;color:#95D5B2;margin-bottom:2rem;letter-spacing:0.05em}
+.cover-info{background:rgba(255,255,255,0.08);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,0.15);border-radius:16px;padding:1.5rem 2rem;margin:1.5rem auto;max-width:420px}
+.cover-info p{color:#B7E4C7;font-size:0.9rem;line-height:2.2;border-bottom:1px solid rgba(255,255,255,0.08)}
+.cover-info p:last-child{border-bottom:none}
+.cover-info span{color:#D8F3DC;font-weight:600}
+.btn-enter{background:#52B788;color:#1B4332;border:none;padding:1rem 2.5rem;border-radius:50px;font-size:1rem;font-weight:700;cursor:pointer;margin-top:1.5rem;transition:all 0.3s;letter-spacing:0.05em}
+.btn-enter:hover{background:#74C69D;transform:translateY(-2px)}
+.nav{background:rgba(0,0,0,0.4);backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,255,255,0.1);padding:0.75rem 1.5rem;display:flex;align-items:center;gap:1rem;flex-wrap:wrap;position:sticky;top:0;z-index:100}
+.nav-brand{color:#95D5B2;font-weight:700;font-size:1rem;cursor:pointer;flex-shrink:0}
+.nav-back{background:rgba(255,255,255,0.1);color:#D8F3DC;border:1px solid rgba(255,255,255,0.15);padding:0.4rem 1rem;border-radius:20px;font-size:0.8rem;cursor:pointer;transition:all 0.2s}
+.nav-back:hover{background:rgba(255,255,255,0.2)}
+.menu-screen{padding:2rem 1.5rem;flex:1}
+.menu-title{color:#D8F3DC;font-size:1.5rem;font-weight:700;text-align:center;margin-bottom:0.5rem}
+.menu-sub{color:#74C69D;font-size:0.9rem;text-align:center;margin-bottom:2rem}
+.kingdoms-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:1rem;margin-bottom:1.5rem}
+.kingdom-card{background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.12);border-radius:16px;padding:1.5rem 1rem;text-align:center;cursor:pointer;transition:all 0.3s;position:relative;overflow:hidden}
+.kingdom-card::before{content:'';position:absolute;inset:0;opacity:0;transition:opacity 0.3s}
+.kingdom-card:hover{transform:translateY(-4px);border-color:rgba(255,255,255,0.3)}
+.kingdom-card:hover::before{opacity:0.1}
+.k-eubacteria::before{background:#E63946}
+.k-archaebacteria::before{background:#F4A261}
+.k-protista::before{background:#2EC4B6}
+.k-fungi::before{background:#9B5DE5}
+.k-plantae::before{background:#52B788}
+.k-animalia::before{background:#457B9D}
+.kingdom-emoji{font-size:2.5rem;display:block;margin-bottom:0.75rem}
+.kingdom-name{color:#D8F3DC;font-weight:700;font-size:1rem;margin-bottom:0.25rem}
+.kingdom-latin{color:#74C69D;font-size:0.75rem;font-style:italic}
+.menu-extra{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.extra-card{background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.12);border-radius:12px;padding:1rem;text-align:center;cursor:pointer;transition:all 0.2s}
+.extra-card:hover{background:rgba(255,255,255,0.12);transform:translateY(-2px)}
+.extra-card .ek{font-size:1.5rem;display:block;margin-bottom:0.5rem}
+.extra-card p{color:#D8F3DC;font-size:0.85rem;font-weight:600}
+.detail-screen{flex-direction:column;flex:1}
+.detail-header{padding:2rem 1.5rem 1rem}
+.detail-badge{display:inline-block;padding:0.3rem 1rem;border-radius:20px;font-size:0.75rem;font-weight:700;letter-spacing:0.1em;margin-bottom:1rem}
+.detail-title{font-size:2rem;font-weight:700;color:#D8F3DC;margin-bottom:0.5rem}
+.detail-sub{color:#95D5B2;font-size:0.95rem;font-style:italic}
+.detail-body{padding:0 1.5rem 2rem;flex:1}
+.section-card{background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);border-radius:14px;padding:1.25rem;margin-bottom:1rem}
+.section-title{color:#95D5B2;font-size:0.75rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;margin-bottom:0.75rem;display:flex;align-items:center;gap:0.5rem}
+.section-text{color:#B7E4C7;font-size:0.9rem;line-height:1.7}
+.chars-list{list-style:none;padding:0}
+.chars-list li{color:#B7E4C7;font-size:0.85rem;padding:0.35rem 0;border-bottom:1px solid rgba(255,255,255,0.05);display:flex;gap:0.5rem}
+.chars-list li:last-child{border-bottom:none}
+.chars-list li::before{content:"▸";color:#52B788;flex-shrink:0}
+.organisms-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:0.75rem}
+.org-card{background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.08);border-radius:10px;padding:0.75rem;text-align:center}
+.org-emoji{font-size:2rem;display:block;margin-bottom:0.5rem}
+.org-common{color:#D8F3DC;font-size:0.8rem;font-weight:600;margin-bottom:0.2rem}
+.org-scientific{color:#74C69D;font-size:0.7rem;font-style:italic}
+.resource-links{display:flex;flex-direction:column;gap:0.5rem}
+.res-link{display:flex;align-items:center;gap:0.75rem;padding:0.6rem 0.75rem;background:rgba(255,255,255,0.05);border-radius:8px;text-decoration:none;cursor:pointer;transition:background 0.2s}
+.res-link:hover{background:rgba(255,255,255,0.1)}
+.res-link span{color:#B7E4C7;font-size:0.82rem;flex:1}
+.res-link .res-tag{font-size:0.65rem;padding:0.15rem 0.5rem;border-radius:10px;font-weight:700;flex-shrink:0}
+.tag-video{background:rgba(230,57,70,0.25);color:#ff9a9e}
+.tag-article{background:rgba(52,183,255,0.2);color:#90d5ff}
+.tag-activity{background:rgba(82,183,136,0.25);color:#95D5B2}
+.tabs{display:flex;gap:0.5rem;padding:0 1.5rem;margin-bottom:1rem;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.tab{background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);color:#74C69D;padding:0.5rem 1rem;border-radius:20px;font-size:0.8rem;cursor:pointer;white-space:nowrap;transition:all 0.2s;flex-shrink:0}
+.tab.active{background:rgba(82,183,136,0.25);border-color:#52B788;color:#D8F3DC;font-weight:600}
+.tab-panel{display:none}
+.tab-panel.active{display:block}
+.quiz-wrap{padding:0.5rem 0}
+.q-counter{color:#74C69D;font-size:0.8rem;margin-bottom:0.75rem}
+.q-text{color:#D8F3DC;font-size:1rem;font-weight:600;margin-bottom:1rem;line-height:1.5}
+.q-options{display:flex;flex-direction:column;gap:0.6rem}
+.q-opt{background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.12);border-radius:10px;padding:0.75rem 1rem;color:#B7E4C7;font-size:0.88rem;cursor:pointer;transition:all 0.2s;text-align:left}
+.q-opt:hover{background:rgba(255,255,255,0.1);border-color:rgba(255,255,255,0.25)}
+.q-opt.correct{background:rgba(82,183,136,0.25);border-color:#52B788;color:#D8F3DC}
+.q-opt.wrong{background:rgba(230,57,70,0.2);border-color:#E63946;color:#ffb3b3}
+.q-feedback{margin-top:0.75rem;padding:0.75rem;border-radius:8px;font-size:0.85rem}
+.q-feedback.ok{background:rgba(82,183,136,0.15);color:#95D5B2;border:1px solid rgba(82,183,136,0.3)}
+.q-feedback.no{background:rgba(230,57,70,0.12);color:#ffb3b3;border:1px solid rgba(230,57,70,0.25)}
+.q-nav{display:flex;justify-content:flex-end;margin-top:1rem}
+.btn-quiz{background:#52B788;color:#1B4332;border:none;padding:0.6rem 1.5rem;border-radius:20px;font-size:0.85rem;font-weight:700;cursor:pointer;transition:all 0.2s}
+.btn-quiz:hover{background:#74C69D}
+.score-box{text-align:center;padding:1.5rem}
+.score-num{font-size:3rem;font-weight:700;color:#52B788}
+.score-label{color:#95D5B2;margin-top:0.5rem;font-size:0.9rem}
+.eval-screen{padding:0 1.5rem 2rem;flex:1}
+.eval-header{padding:2rem 0 1rem;text-align:center}
+.eval-title{color:#D8F3DC;font-size:1.5rem;font-weight:700;margin-bottom:0.5rem}
+.eval-desc{color:#74C69D;font-size:0.9rem}
+.eval-progress{background:rgba(255,255,255,0.1);border-radius:10px;height:8px;margin:1.5rem 0;overflow:hidden}
+.eval-bar{background:#52B788;height:100%;border-radius:10px;transition:width 0.5s}
+.conc-screen{padding:1.5rem;flex:1}
+.conc-card{background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.12);border-radius:16px;padding:1.5rem;margin-bottom:1rem}
+.conc-card h3{color:#95D5B2;font-size:0.8rem;letter-spacing:0.1em;text-transform:uppercase;margin-bottom:0.75rem}
+.conc-card p{color:#B7E4C7;font-size:0.9rem;line-height:1.8}
+@media(max-width:500px){.cover-title{font-size:1.8rem}.kingdoms-grid{grid-template-columns:repeat(2,1fr)}.menu-extra{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+
+<div class="screen active" id="screen-cover">
+  <div class="cover">
+    <div class="cover-bg">
+      <div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div><div class="cell"></div>
+    </div>
+    <div class="cover-content">
+      <span class="crown-icon">🌿</span>
+      <h1 class="cover-title">Los Seis Reinos<br>Biológicos</h1>
+      <p class="cover-subtitle">Herramienta Educativa Interactiva</p>
+      <div class="cover-info">
+        <p><span>Asignatura:</span> Biología</p>
+        <p><span>Grado:</span> Bachillerato — Ciencias Naturales</p>
+        <p><span>Tema:</span> Clasificación de los Seres Vivos</p>
+        <p><span>Elaborado por:</span> Estudiantes de Biología</p>
+      </div>
+      <button class="btn-enter" onclick="go('menu')">🔬 Explorar Reinos →</button>
+    </div>
+  </div>
+</div>
+
+<div class="screen" id="screen-menu">
+  <div class="nav">
+    <span class="nav-brand" onclick="go('cover')">🌿 Reinos Biológicos</span>
+  </div>
+  <div class="menu-screen">
+    <h2 class="menu-title">Menú Principal</h2>
+    <p class="menu-sub">Selecciona un reino para comenzar a explorar</p>
+    <div class="kingdoms-grid">
+      <div class="kingdom-card k-eubacteria" onclick="openKingdom('eubacteria')"><span class="kingdom-emoji">🦠</span><div class="kingdom-name">Eubacteria</div><div class="kingdom-latin">Bacteria</div></div>
+      <div class="kingdom-card k-archaebacteria" onclick="openKingdom('archaebacteria')"><span class="kingdom-emoji">🌋</span><div class="kingdom-name">Archaebacteria</div><div class="kingdom-latin">Archaea</div></div>
+      <div class="kingdom-card k-protista" onclick="openKingdom('protista')"><span class="kingdom-emoji">🔬</span><div class="kingdom-name">Protista</div><div class="kingdom-latin">Protoctista</div></div>
+      <div class="kingdom-card k-fungi" onclick="openKingdom('fungi')"><span class="kingdom-emoji">🍄</span><div class="kingdom-name">Fungi</div><div class="kingdom-latin">Fungi</div></div>
+      <div class="kingdom-card k-plantae" onclick="openKingdom('plantae')"><span class="kingdom-emoji">🌿</span><div class="kingdom-name">Plantae</div><div class="kingdom-latin">Plantae</div></div>
+      <div class="kingdom-card k-animalia" onclick="openKingdom('animalia')"><span class="kingdom-emoji">🐘</span><div class="kingdom-name">Animalia</div><div class="kingdom-latin">Metazoa</div></div>
+    </div>
+    <div class="menu-extra">
+      <div class="extra-card" onclick="go('eval')"><span class="ek">📝</span><p>Evaluación Final</p></div>
+      <div class="extra-card" onclick="go('conclusion')"><span class="ek">💡</span><p>Conclusión</p></div>
+    </div>
+  </div>
+</div>
+
+<div class="screen" id="screen-kingdom">
+  <div class="nav">
+    <span class="nav-brand" onclick="go('cover')">🌿 Reinos Biológicos</span>
+    <button class="nav-back" onclick="go('menu')">← Menú</button>
+  </div>
+  <div class="detail-screen" id="kingdom-content"></div>
+</div>
+
+<div class="screen" id="screen-eval">
+  <div class="nav">
+    <span class="nav-brand" onclick="go('cover')">🌿 Reinos Biológicos</span>
+    <button class="nav-back" onclick="go('menu')">← Menú</button>
+  </div>
+  <div class="eval-screen" id="eval-content"></div>
+</div>
+
+<div class="screen" id="screen-conclusion">
+  <div class="nav">
+    <span class="nav-brand" onclick="go('cover')">🌿 Reinos Biológicos</span>
+    <button class="nav-back" onclick="go('menu')">← Menú</button>
+  </div>
+  <div class="conc-screen" id="conc-content"></div>
+</div>
+
+</div>
+<script>
+const KINGDOMS={eubacteria:{name:"Eubacteria",latin:"Bacteria",emoji:"🦠",color:"#E63946",badge:"rgba(230,57,70,0.25)",badgeText:"#ff9a9e",def:"Las Eubacterias son organismos procariotas unicelulares sin núcleo definido. Representan las formas de vida más antiguas y diversas de la Tierra, habitando prácticamente todos los ambientes imaginables: suelos, agua, aire, e incluso el interior de otros organismos.",chars:["Organismos procariotas (sin núcleo membranoso)","Pared celular de peptidoglicano","Reproducción principalmente por fisión binaria","Pueden ser autótrofas o heterótrofas","Metabolismo extremadamente diverso"],importance:"Fundamentales en el ciclo del nitrógeno y carbono. Usadas en producción de antibióticos, fermentación industrial (yogur, queso), biotecnología para producción de insulina y remedios ambientales.",organisms:[{name:"Bacteria del yogur",sci:"Lactobacillus acidophilus",emoji:"🧫"},{name:"E. coli",sci:"Escherichia coli",emoji:"🦠"},{name:"Streptococcus",sci:"Streptococcus pyogenes",emoji:"💊"},{name:"Cianobacteria",sci:"Anabaena cylindrica",emoji:"💧"},{name:"Salmonella",sci:"Salmonella enterica",emoji:"⚠️"}],resources:[{type:"video",label:"Video: ¿Qué son las bacterias?",url:"https://www.youtube.com/watch?v=SjQwHMn3JjE"},{type:"article",label:"Khan Academy: Bacterias y Arqueas",url:"https://es.khanacademy.org/science/ap-biology/natural-selection/phylogeny/a/bacteria-archaea"},{type:"activity",label:"Guía: Tinción de Gram (actividad práctica)",url:"https://www.biologiaenaula.com"}],quiz:[{q:"¿Cuál es la principal característica de las Eubacterias?",opts:["Tienen núcleo definido","Son procariotas sin núcleo membranoso","Son multicelulares","Realizan fotosíntesis obligatoriamente"],correct:1,exp:"Las Eubacterias son procariotas, lo que significa que no poseen un núcleo delimitado por membrana."},{q:"¿Qué compuesto forma la pared celular de las Eubacterias?",opts:["Celulosa","Quitina","Peptidoglicano","Lignina"],correct:2,exp:"La pared celular bacteriana está compuesta principalmente de peptidoglicano, una molécula única de este grupo."},{q:"¿Cuál de estos organismos es una Eubacteria?",opts:["Amoeba proteus","Aspergillus niger","Lactobacillus acidophilus","Plasmodium falciparum"],correct:2,exp:"Lactobacillus acidophilus es una bacteria utilizada en la producción de yogur y probióticos."},{q:"¿Cuál es la forma de reproducción principal de las Eubacterias?",opts:["Meiosis","Gemación","Esporulación sexual","Fisión binaria"],correct:3,exp:"Las bacterias se reproducen principalmente por fisión binaria, dividiéndose en dos células hijas idénticas."},{q:"¿Cuál es un uso industrial de las Eubacterias?",opts:["Producción de madera","Fabricación de plástico","Producción de antibióticos y fermentación","Síntesis de minerales"],correct:2,exp:"Las bacterias son clave en la industria: fermentación de alimentos, producción de antibióticos y en biotecnología."}]},archaebacteria:{name:"Archaebacteria",latin:"Archaea",emoji:"🌋",color:"#F4A261",badge:"rgba(244,162,97,0.25)",badgeText:"#ffd6a5",def:"Las Archaebacterias son microorganismos procariotas que habitan en condiciones extremas como volcanes, fuentes hidrotermales, aguas hipersalinas o ambientes anaerobios. Son consideradas uno de los dominios más primitivos de la vida.",chars:["Procariotas sin núcleo verdadero","Pared celular sin peptidoglicano","Extremófilas: resisten ambientes extremos","Lípidos de membrana con enlaces éter únicos","Genéticamente más cercanas a eucariotas que a bacterias"],importance:"Clave en el ciclo del carbono y del metano. Algunas producen metano (metanógenas) con aplicaciones en biogás. Se estudian como modelo de vida en condiciones extremas y como base para biotecnología industrial.",organisms:[{name:"Arquea del Gran Lago Salado",sci:"Halobacterium salinarum",emoji:"🧂"},{name:"Metanógena",sci:"Methanobacterium thermoautotrophicum",emoji:"💨"},{name:"Termoácidófila",sci:"Sulfolobus acidocaldarius",emoji:"🌡️"},{name:"Arquea hipersalina",sci:"Haloferax volcanii",emoji:"🔴"},{name:"Arquea termófila",sci:"Pyrococcus furiosus",emoji:"🌋"}],resources:[{type:"video",label:"Video: Las Arqueas — vida en condiciones extremas",url:"https://www.youtube.com/watch?v=M3PtSdkHcKo"},{type:"article",label:"NCBI: Archaea — biología y evolución",url:"https://www.ncbi.nlm.nih.gov/books/NBK7637/"},{type:"activity",label:"Actividad: Mapa conceptual de los dominios de la vida",url:"https://es.khanacademy.org"}],quiz:[{q:"¿En qué ambientes viven principalmente las Archaebacterias?",opts:["Bosques tropicales","Ambientes extremos como volcanes y aguas saladas","Lagos de agua dulce","Desiertos fríos únicamente"],correct:1,exp:"Las Archaebacterias son extremófilas, adaptadas a condiciones de alta temperatura, salinidad o acidez extrema."},{q:"¿Cuál es una diferencia clave entre Eubacterias y Archaebacterias?",opts:["Las Archaea tienen núcleo definido","Las Archaea tienen pared celular de peptidoglicano","Las Archaea tienen lípidos de membrana con enlaces éter","Las Archaea son multicelulares"],correct:2,exp:"Los lípidos de membrana con enlaces éter son exclusivos de las Archaebacterias, a diferencia de las bacterias."},{q:"¿Qué son las Archaebacterias metanógenas?",opts:["Productoras de oxígeno","Productoras de metano","Descomponedoras de celulosa","Fijadoras de nitrógeno"],correct:1,exp:"Las metanógenas producen metano como subproducto de su metabolismo, importante en ciclos biogeoquímicos."},{q:"¿Con cuál grupo están más emparentadas genéticamente las Archaebacterias?",opts:["Bacterias","Hongos","Eucariotas","Plantas"],correct:2,exp:"Aunque son procariotas, las Archaea comparten más similitudes genéticas con los eucariotas que con las bacterias."},{q:"¿Cuál es el nombre científico de una arquea halófila extrema?",opts:["Lactobacillus acidophilus","Halobacterium salinarum","Sulfolobus acidocaldarius","Pyrococcus furiosus"],correct:1,exp:"Halobacterium salinarum vive en ambientes con concentraciones de sal extremadamente altas, como el Gran Lago Salado."}]},protista:{name:"Protista",latin:"Protoctista",emoji:"🔬",color:"#2EC4B6",badge:"rgba(46,196,182,0.2)",badgeText:"#7eeee8",def:"Los Protistas son organismos eucariotas, en su mayoría unicelulares, que no se clasifican como plantas, hongos ni animales. Incluyen algas unicelulares, protozoos y mohos mucilaginosos, siendo un grupo enormemente diverso.",chars:["Eucariotas con núcleo verdadero","Mayormente unicelulares, algunos coloniales","Hábitat principalmente acuático","Reproducción sexual y asexual","Nutrición: autótrofa, heterótrofa o mixta"],importance:"Base de cadenas alimentarias acuáticas. El fitoplancton produce el 50% del oxígeno mundial. Algunos causan enfermedades (malaria, leishmaniasis). Usados en investigación biotecnológica y producción de biocombustibles.",organisms:[{name:"Ameba",sci:"Amoeba proteus",emoji:"🫧"},{name:"Paramecio",sci:"Paramecium caudatum",emoji:"🔬"},{name:"Plasmodio (malaria)",sci:"Plasmodium falciparum",emoji:"🦟"},{name:"Diatomea",sci:"Thalassiosira pseudonana",emoji:"💎"},{name:"Alga verde",sci:"Chlamydomonas reinhardtii",emoji:"🌊"}],resources:[{type:"video",label:"Video: El mundo de los Protistas",url:"https://www.youtube.com/watch?v=kFkl8PKMM3k"},{type:"article",label:"Artículo: Protistas — diversidad y ecología",url:"https://es.khanacademy.org/science/ap-biology/natural-selection/phylogeny/a/protists"},{type:"activity",label:"Práctica: Observación de protistas al microscopio",url:"https://www.biologiaenaula.com"}],quiz:[{q:"¿Cuál es la característica que distingue a los Protistas de las bacterias?",opts:["Son unicelulares","Tienen núcleo eucariota definido","Viven en agua","Se reproducen asexualmente"],correct:1,exp:"Los Protistas son eucariotas, es decir, poseen un núcleo celular verdadero delimitado por membrana."},{q:"¿Qué protozoo causa la malaria?",opts:["Amoeba proteus","Trypanosoma brucei","Plasmodium falciparum","Giardia lamblia"],correct:2,exp:"Plasmodium falciparum es el protista responsable de la malaria, transmitido por el mosquito Anopheles."},{q:"¿Cuánto del oxígeno mundial produce el fitoplancton?",opts:["10%","25%","50%","75%"],correct:2,exp:"El fitoplancton produce aproximadamente el 50% del oxígeno del planeta."},{q:"¿Cuál de estos es un protista autótrofo?",opts:["Amoeba","Paramecio","Plasmodium","Chlamydomonas"],correct:3,exp:"Chlamydomonas es un alga verde unicelular, protista fotoautótrofo que realiza fotosíntesis."},{q:"¿Qué estructura usan los Ciliados para moverse?",opts:["Flagelos","Pseudópodos","Cilios","Rizoides"],correct:2,exp:"Los ciliados, como el Paramecio, se mueven usando cilios, estructuras filamentosas cortas que coordinan sus movimientos."}]},fungi:{name:"Fungi",latin:"Mycota",emoji:"🍄",color:"#9B5DE5",badge:"rgba(155,93,229,0.2)",badgeText:"#d4a5fa",def:"Los Hongos son organismos eucariotas, heterótrofos, que obtienen nutrientes por absorción. Incluyen levaduras unicelulares, mohos y hongos macroscópicos. No son plantas ni animales, formando su propio reino.",chars:["Eucariotas heterótrofos por absorción","Pared celular de quitina","Cuerpo formado por hifas y micelio","Reproducción por esporas","No realizan fotosíntesis"],importance:"Descomponedores esenciales del ecosistema. En medicina: antibióticos (penicilina), fármacos inmunosupresores. En alimentación: pan, cerveza, queso, champiñones. En biotecnología industrial: producción de enzimas y ácidos.",organisms:[{name:"Champiñón",sci:"Agaricus bisporus",emoji:"🍄"},{name:"Levadura del pan",sci:"Saccharomyces cerevisiae",emoji:"🍞"},{name:"Penicillium",sci:"Penicillium notatum",emoji:"💊"},{name:"Trufa",sci:"Tuber melanosporum",emoji:"🤎"},{name:"Moho negro",sci:"Aspergillus niger",emoji:"🖤"}],resources:[{type:"video",label:"Video: El reino Fungi — hongos increíbles",url:"https://www.youtube.com/watch?v=rX3v4DNQhJk"},{type:"article",label:"Artículo científico: Importancia de los hongos",url:"https://www.mncn.csic.es/es/investigacion/hongos"},{type:"activity",label:"Actividad: Cultivo de moho en pan (experimento casero)",url:"https://www.cienciaenelcole.com"}],quiz:[{q:"¿De qué está compuesta la pared celular de los hongos?",opts:["Celulosa","Peptidoglicano","Quitina","Lignina"],correct:2,exp:"La pared celular de los hongos está compuesta de quitina, el mismo material del exoesqueleto de los insectos."},{q:"¿Cómo obtienen nutrientes los hongos?",opts:["Por fotosíntesis","Por ingestión","Por absorción","Por quimiosíntesis"],correct:2,exp:"Los hongos son heterótrofos que secretan enzimas y absorben los nutrientes disueltos del sustrato."},{q:"¿Qué hongo produce la penicilina?",opts:["Aspergillus niger","Saccharomyces cerevisiae","Penicillium notatum","Agaricus bisporus"],correct:2,exp:"Alexander Fleming descubrió que Penicillium notatum producía una sustancia que mataba bacterias: la penicilina."},{q:"¿Qué estructura forma el cuerpo vegetativo de los hongos?",opts:["Rizoides","Hifas y micelio","Tallos y hojas","Pseudópodos"],correct:1,exp:"Los hongos forman redes filamentosas llamadas hifas, que en conjunto forman el micelio, su cuerpo vegetativo."},{q:"¿Cuál proceso usa hongos como agente principal?",opts:["Fotosíntesis","Fermentación alcohólica para pan y cerveza","Nitrificación del suelo","Producción de oxígeno"],correct:1,exp:"Saccharomyces cerevisiae realiza fermentación alcohólica produciendo CO₂ que esponja el pan."}]},plantae:{name:"Plantae",latin:"Plantae",emoji:"🌿",color:"#52B788",badge:"rgba(82,183,136,0.2)",badgeText:"#95D5B2",def:"Las Plantas son organismos eucariotas, pluricelulares, autótrofos que realizan fotosíntesis. Producen su propio alimento usando luz solar, agua y CO₂. Constituyen la base de casi todos los ecosistemas terrestres.",chars:["Eucariotas pluricelulares autótrofos","Pared celular de celulosa","Cloroplastos con clorofila para fotosíntesis","Reproducción sexual y asexual","Alternancia de generaciones en su ciclo de vida"],importance:"Producen el oxígeno que respiramos y son la base de las cadenas alimentarias. Regulan el clima y ciclo del agua. Fuentes de alimento, medicinas, materiales de construcción, combustibles y fibras textiles.",organisms:[{name:"Roble",sci:"Quercus robur",emoji:"🌳"},{name:"Rosa",sci:"Rosa canina",emoji:"🌹"},{name:"Helecho",sci:"Pteridium aquilinum",emoji:"🌿"},{name:"Musgo",sci:"Sphagnum cymbifolium",emoji:"🌱"},{name:"Maíz",sci:"Zea mays",emoji:"🌽"}],resources:[{type:"video",label:"Video: El reino Plantae — diversidad vegetal",url:"https://www.youtube.com/watch?v=CKJSBkxWAaI"},{type:"article",label:"Artículo: Clasificación del reino vegetal",url:"https://es.khanacademy.org/science/ap-biology/ecology-ap/community-ecology-ap/a/intro-to-plant-groups"},{type:"activity",label:"Actividad: Clave dicotómica de plantas locales",url:"https://www.botanica.cnba.uba.ar"}],quiz:[{q:"¿Cuál es el pigmento principal para la fotosíntesis?",opts:["Hemoglobina","Melanina","Clorofila","Caroteno"],correct:2,exp:"La clorofila, ubicada en los cloroplastos, captura la energía luminosa para realizar la fotosíntesis."},{q:"¿De qué está compuesta la pared celular vegetal?",opts:["Quitina","Celulosa","Peptidoglicano","Lignina solamente"],correct:1,exp:"La pared celular vegetal está compuesta principalmente de celulosa, un polisacárido que da rigidez a la célula."},{q:"¿Cuál planta NO tiene semillas?",opts:["Roble (Quercus robur)","Maíz (Zea mays)","Helecho (Pteridium aquilinum)","Rosa (Rosa canina)"],correct:2,exp:"Los helechos son plantas vasculares sin semillas que se reproducen mediante esporas."},{q:"¿Qué función tienen los estomas?",opts:["Absorber luz","Intercambio de gases y transpiración","Producir glucosa","Transportar minerales"],correct:1,exp:"Los estomas son poros en las hojas que regulan el intercambio de CO₂, O₂ y la transpiración."},{q:"¿Qué proceso usan las plantas para producir su alimento?",opts:["Respiración celular","Fermentación","Fotosíntesis","Quimiosíntesis"],correct:2,exp:"La fotosíntesis convierte CO₂ y agua en glucosa usando energía solar."}]},animalia:{name:"Animalia",latin:"Metazoa",emoji:"🐘",color:"#457B9D",badge:"rgba(69,123,157,0.25)",badgeText:"#a8d5f0",def:"Los Animales son organismos eucariotas, pluricelulares, heterótrofos que ingieren alimento y lo digieren internamente. Presentan gran diversidad de formas, tamaños y estrategias de vida, desde esponjas hasta mamíferos.",chars:["Eucariotas pluricelulares heterótrofos","Sin pared celular rígida","La mayoría con movilidad activa","Reproducción principalmente sexual","Sistema nervioso en la mayoría (excepto Porifera)"],importance:"Papel crucial en polinización, dispersión de semillas y control de poblaciones. Los animales de granja alimentan a miles de millones. Base de investigación médica. Importancia cultural, económica y ecológica incomparable.",organisms:[{name:"Elefante africano",sci:"Loxodonta africana",emoji:"🐘"},{name:"Águila real",sci:"Aquila chrysaetos",emoji:"🦅"},{name:"Tiburón blanco",sci:"Carcharodon carcharias",emoji:"🦈"},{name:"Mariposa monarca",sci:"Danaus plexippus",emoji:"🦋"},{name:"Pulpo",sci:"Octopus vulgaris",emoji:"🐙"}],resources:[{type:"video",label:"Video: El reino animal — diversidad y evolución",url:"https://www.youtube.com/watch?v=X_xR5Kes4Rs"},{type:"article",label:"Artículo: Clasificación del reino Animalia",url:"https://es.khanacademy.org/science/ap-biology/natural-selection/phylogeny/a/animal-phylogeny"},{type:"activity",label:"Actividad: Árbol filogenético de animales",url:"https://www.tolweb.org"}],quiz:[{q:"¿Cómo obtienen energía los animales?",opts:["Por fotosíntesis","Por absorción","Ingiriendo y digiriendo otros organismos","Por quimiosíntesis"],correct:2,exp:"Los animales son heterótrofos que ingieren alimento y lo digieren internamente para obtener energía."},{q:"¿Cuál característica es exclusiva del reino Animalia?",opts:["Pared celular de celulosa","Núcleo eucariota","Ausencia de pared celular rígida con movilidad activa","Reproducción por esporas"],correct:2,exp:"Los animales carecen de pared celular rígida y la mayoría tiene movilidad activa."},{q:"¿Cuál es el nombre científico del tiburón blanco?",opts:["Aquila chrysaetos","Loxodonta africana","Carcharodon carcharias","Octopus vulgaris"],correct:2,exp:"Carcharodon carcharias es el nombre científico del gran tiburón blanco."},{q:"¿Cuál grupo realiza la polinización más importante?",opts:["Peces","Insectos, especialmente abejas","Reptiles","Anfibios"],correct:1,exp:"Los insectos, especialmente las abejas, son los principales polinizadores de plantas con flor."},{q:"¿Qué tipo de reproducción predomina en los animales?",opts:["Asexual por gemación","Asexual por esporas","Sexual","Partenogénesis siempre"],correct:2,exp:"La reproducción sexual es la predominante en el reino animal."}]}};
+const FINAL_QUIZ=[{q:"¿Cuál es el reino con organismos más primitivos que viven en condiciones extremas?",opts:["Eubacteria","Archaebacteria","Protista","Fungi"],correct:1},{q:"¿Qué tienen en común Eubacterias y Archaebacterias?",opts:["Ambas tienen núcleo verdadero","Ambas son procariotas","Ambas tienen pared de quitina","Ambas son autótrofas"],correct:1},{q:"¿Qué reino incluye mohos, levaduras y champiñones?",opts:["Protista","Plantae","Fungi","Animalia"],correct:2},{q:"¿Cuál es la base de las cadenas alimentarias acuáticas?",opts:["Animalia","Fungi","Protista (fitoplancton)","Archaebacteria"],correct:2},{q:"¿Qué reino produce oxígeno terrestre mediante fotosíntesis?",opts:["Eubacteria","Animalia","Fungi","Plantae"],correct:3},{q:"¿Qué característica comparten Plantae, Fungi, Protista y Animalia?",opts:["Son procariotas","Son autótrofos","Son eucariotas","Son unicelulares"],correct:2},{q:"¿En cuántos reinos se divide el sistema de 6 reinos?",opts:["4","5","6","7"],correct:2},{q:"¿Cuál reino incluye protozoos y algas unicelulares?",opts:["Eubacteria","Protista","Fungi","Archaebacteria"],correct:1},{q:"La penicilina se obtiene del reino:",opts:["Plantae","Animalia","Protista","Fungi"],correct:3},{q:"¿Cuál reino tiene mayor diversidad de planes corporales?",opts:["Fungi","Animalia","Eubacteria","Plantae"],correct:1}];
+let currentKingdom=null,quizState={},evalState={q:0,score:0,answered:false};
+function go(screen){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));const el=document.getElementById('screen-'+screen);if(el){el.classList.add('active');window.scrollTo(0,0)}if(screen==='eval')renderEval();if(screen==='conclusion')renderConclusion();}
+function openKingdom(k){currentKingdom=k;const data=KINGDOMS[k];quizState[k]=quizState[k]||{q:0,score:0,answered:false};const html=`<div class="detail-header"><div class="detail-badge" style="background:${data.badge};color:${data.badgeText};">REINO ${data.name.toUpperCase()}</div><h2 class="detail-title">${data.emoji} ${data.name}</h2><div class="detail-sub">Reino ${data.latin}</div></div><div class="tabs"><div class="tab active" onclick="switchTab('info','${k}',this)">📖 Información</div><div class="tab" onclick="switchTab('organisms','${k}',this)">🔭 Organismos</div><div class="tab" onclick="switchTab('resources','${k}',this)">🔗 Recursos</div><div class="tab" onclick="switchTab('quiz','${k}',this)">🎮 Quiz</div></div><div class="detail-body"><div class="tab-panel active" id="tab-info-${k}"><div class="section-card"><div class="section-title">📖 Definición</div><p class="section-text">${data.def}</p></div><div class="section-card"><div class="section-title">📋 Características principales</div><ul class="chars-list">${data.chars.map(c=>`<li>${c}</li>`).join('')}</ul></div><div class="section-card"><div class="section-title">🌍 Importancia</div><p class="section-text">${data.importance}</p></div></div><div class="tab-panel" id="tab-organisms-${k}"><div class="section-card"><div class="section-title">🔭 5 Organismos representativos</div><div class="organisms-grid">${data.organisms.map(o=>`<div class="org-card"><span class="org-emoji">${o.emoji}</span><div class="org-common">${o.name}</div><div class="org-scientific">${o.sci}</div></div>`).join('')}</div></div></div><div class="tab-panel" id="tab-resources-${k}"><div class="section-card"><div class="section-title">🔗 Recursos de aprendizaje</div><div class="resource-links">${data.resources.map(r=>`<div class="res-link" onclick="window.open('${r.url}','_blank')"><span>${r.label}</span><span class="res-tag tag-${r.type}">${r.type==='video'?'VIDEO':r.type==='article'?'ARTÍCULO':'ACTIVIDAD'}</span></div>`).join('')}</div></div></div><div class="tab-panel" id="tab-quiz-${k}"><div class="section-card"><div class="section-title">🎮 Quiz interactivo — ${data.name}</div><div id="quiz-${k}">${renderQuiz(k)}</div></div></div></div>`;document.getElementById('kingdom-content').innerHTML=html;go('kingdom');}
+function switchTab(tab,k,btn){document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));btn.classList.add('active');const panel=document.getElementById(`tab-${tab}-${k}`);if(panel)panel.classList.add('active');}
+function renderQuiz(k){const data=KINGDOMS[k];const state=quizState[k];if(state.q>=data.quiz.length){const pct=Math.round(state.score/data.quiz.length*100);return`<div class="score-box"><div class="score-num">${state.score}/${data.quiz.length}</div><div class="score-label">Puntaje final — ${pct}%</div><div style="margin-top:1rem;color:#74C69D;font-size:0.9rem">${pct>=80?'¡Excelente trabajo! 🎉':pct>=60?'¡Bien! Sigue practicando 👍':'Repasa el material e inténtalo de nuevo 📖'}</div><button class="btn-quiz" style="margin-top:1rem" onclick="resetQuiz('${k}')">Reiniciar quiz</button></div>`;}const q=data.quiz[state.q];return`<div class="quiz-wrap"><div class="q-counter">Pregunta ${state.q+1} de ${data.quiz.length} | Puntos: ${state.score}</div><div class="q-text">${q.q}</div><div class="q-options">${q.opts.map((o,i)=>`<button class="q-opt" id="opt-${k}-${i}" onclick="answerQuiz('${k}',${i})">${o}</button>`).join('')}</div><div id="feedback-${k}" style="display:none"></div><div class="q-nav"><button class="btn-quiz" id="next-${k}" onclick="nextQ('${k}')" style="display:none">Siguiente →</button></div></div>`;}
+function answerQuiz(k,chosen){const data=KINGDOMS[k];const state=quizState[k];if(state.answered)return;state.answered=true;const q=data.quiz[state.q];const opts=document.querySelectorAll(`[id^="opt-${k}-"]`);opts.forEach((o,i)=>{o.disabled=true;if(i===q.correct)o.classList.add('correct');else if(i===chosen)o.classList.add('wrong');});if(chosen===q.correct)state.score++;const fb=document.getElementById(`feedback-${k}`);fb.style.display='block';fb.className='q-feedback '+(chosen===q.correct?'ok':'no');fb.textContent=(chosen===q.correct?'✓ ¡Correcto! ':'✗ Incorrecto. ')+q.exp;const nx=document.getElementById(`next-${k}`);if(nx)nx.style.display='block';}
+function nextQ(k){const state=quizState[k];state.q++;state.answered=false;document.getElementById(`quiz-${k}`).innerHTML=renderQuiz(k);}
+function resetQuiz(k){quizState[k]={q:0,score:0,answered:false};document.getElementById(`quiz-${k}`).innerHTML=renderQuiz(k);}
+function renderEval(){evalState={q:0,score:0,answered:false};const el=document.getElementById('eval-content');el.innerHTML=`<div class="eval-header"><h2 class="eval-title">📝 Evaluación Final</h2><p class="eval-desc">Evaluación general de los seis reinos biológicos — ${FINAL_QUIZ.length} preguntas</p><div class="eval-progress"><div class="eval-bar" id="eval-bar" style="width:0%"></div></div></div><div id="eval-quiz">${renderFinalQ()}</div>`;}
+function renderFinalQ(){const s=evalState;if(s.q>=FINAL_QUIZ.length){const pct=Math.round(s.score/FINAL_QUIZ.length*100);return`<div class="score-box"><div style="font-size:3.5rem">🏆</div><div class="score-num">${s.score}/${FINAL_QUIZ.length}</div><div class="score-label">Evaluación completada — ${pct}%</div><div style="margin-top:1rem;padding:1rem;background:rgba(82,183,136,0.1);border-radius:10px;color:#95D5B2;font-size:0.9rem;line-height:1.7">${pct>=90?'🌟 ¡Dominas los seis reinos biológicos!':pct>=70?'👍 ¡Buen resultado! Repasa los reinos con menor puntaje.':pct>=50?'📖 Aprobado. Te recomendamos repasar cada reino.':'💪 Sigue estudiando. Explora cada reino con sus recursos.'}</div><button class="btn-quiz" style="margin-top:1.5rem" onclick="renderEval()">Reiniciar evaluación</button></div>`;}const q=FINAL_QUIZ[s.q];const bar=document.getElementById('eval-bar');if(bar)bar.style.width=(s.q/FINAL_QUIZ.length*100)+'%';return`<div class="section-card"><div class="q-counter">Pregunta ${s.q+1} de ${FINAL_QUIZ.length} | Puntos: ${s.score}</div><div class="q-text">${q.q}</div><div class="q-options">${q.opts.map((o,i)=>`<button class="q-opt" id="fopt-${i}" onclick="answerFinal(${i})">${o}</button>`).join('')}</div><div id="ffeedback" style="display:none;margin-top:0.75rem"></div><div class="q-nav"><button class="btn-quiz" id="fnext" onclick="nextFinal()" style="display:none">Siguiente →</button></div></div>`;}
+function answerFinal(chosen){if(evalState.answered)return;evalState.answered=true;const q=FINAL_QUIZ[evalState.q];document.querySelectorAll('[id^="fopt-"]').forEach((o,i)=>{o.disabled=true;if(i===q.correct)o.classList.add('correct');else if(i===chosen)o.classList.add('wrong');});if(chosen===q.correct)evalState.score++;const fb=document.getElementById('ffeedback');fb.style.display='block';fb.className='q-feedback '+(chosen===q.correct?'ok':'no');fb.textContent=chosen===q.correct?'✓ ¡Correcto!':'✗ Incorrecto.';document.getElementById('fnext').style.display='block';}
+function nextFinal(){evalState.q++;evalState.answered=false;const bar=document.getElementById('eval-bar');if(bar)bar.style.width=(evalState.q/FINAL_QUIZ.length*100)+'%';document.getElementById('eval-quiz').innerHTML=renderFinalQ();}
+function renderConclusion(){document.getElementById('conc-content').innerHTML=`<div style="padding:2rem 0 1rem;text-align:center"><h2 style="color:#D8F3DC;font-size:1.5rem;font-weight:700;margin-bottom:0.5rem">💡 Conclusión</h2><p style="color:#74C69D;font-size:0.9rem">Reflexión sobre la biodiversidad y la clasificación de los seres vivos</p></div><div class="conc-card"><h3>🌍 La importancia de la biodiversidad</h3><p>La clasificación de los seres vivos en seis reinos nos revela la asombrosa diversidad de la vida en nuestro planeta. Desde las diminutas Archaebacterias que sobreviven en volcanes hasta los complejos ecosistemas forestales del reino Plantae, cada organismo cumple una función insustituible en el equilibrio de la biósfera.</p></div><div class="conc-card"><h3>🔬 La clasificación como herramienta científica</h3><p>La taxonomía no es solo una forma de ordenar organismos: es el lenguaje universal de la biología. Comprender cómo se relacionan los seis reinos nos ayuda a entender la evolución, la ecología y la interdependencia de todos los seres vivos. Sin bacterias no habría ciclo del nitrógeno; sin hongos, la materia orgánica no se reciclaría; sin plantas, no habría oxígeno.</p></div><div class="conc-card"><h3>⚖️ La amenaza a la biodiversidad</h3><p>La pérdida de biodiversidad es una de las crisis más graves de nuestro tiempo. La extinción de especies afecta a todos los reinos e interrumpe cadenas alimentarias completas. Como estudiantes de biología, tenemos la responsabilidad de entender, valorar y proteger la diversidad de la vida.</p></div><div class="conc-card"><h3>🌱 Reflexión personal</h3><p>Esta herramienta nos invita a mirar el mundo con nuevos ojos. La próxima vez que veamos un hongo en el bosque, un charco de agua o un árbol frondoso, recordaremos que cada organismo es el resultado de millones de años de evolución y que todos, sin excepción, forman parte de una red de vida interconectada. La biodiversidad es nuestro mayor tesoro y nuestra mayor responsabilidad.</p></div><div style="text-align:center;margin-top:1.5rem;padding-bottom:2rem"><button class="btn-enter" style="font-size:0.9rem;padding:0.75rem 2rem" onclick="go('menu')">← Volver al Menú Principal</button></div>`;}
+</script>
+</body>
+</html>
